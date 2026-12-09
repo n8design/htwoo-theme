@@ -1,32 +1,36 @@
-// Code blocks. Hugo: div.highlight > pre; Pattern Dump: div.shiki-container > pre.shiki.
-.shiki-container{
-    position: relative;
+// Code blocks. Pattern Dump 1.0 writes figure.shiki-container.pd-codeblock: a header row with the language label
+// (figcaption) and the copy button (button.copy-btn, which a page script adds where the browser can copy), then the
+// code (pre.shiki). /_pd/code.css lays the rows out; the theme gives the figure the Monokai ground, so the label and
+// the button sit inside the block, and the pre only scrolls. Two classes, so the article's `figure` rule (margin-inline:
+// auto, which in its grid shrinks a figure to its content) doesn't narrow a block whose lines are short.
+.shiki-container.pd-codeblock{
     font-size: clamp(0.8rem, 13.1830985915px + .5633802817vw, 1rem);
-    width: auto;
-    margin: auto;
     margin-block: 2em 3em;
+    margin-inline: 0;
+    padding: .75rem 1.5rem 1rem;
+    border-radius: 1rem;
+    color-scheme: dark;
+    color: #f8f8f2;
+    background-color: #272822;
+    column-gap: 1rem;
     pre{
-        // The browser's 1em, written out: the copy button below is placed from it.
-        margin-block: 1rem;
-        box-sizing: border-box;
-        padding: 1rem 1.5rem;
-        padding-right: 3rem;
-        border-radius: 1rem;
+        margin: 0;
+        padding: .5rem 0 0;
+        background: none;
         overflow: auto;
     }
 }
 
-// Pattern Dump's copy button (button.copy-btn, the code block's first child; a page script adds it where
-// the browser can copy): quiet text in the block's top-right corner. A block with the button gets a
-// taller top padding, so the button keeps clear of the first line at any width and text size.
-.shiki-container:has(> .copy-btn) pre{
-    padding-top: 2.25rem;
+// The label ("HTML", "Shell"): quiet text in the header row, in the comment colour (#938e78, 4.52:1 on #272822).
+.shiki-container > figcaption{
+    font-size: .75rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--pd-code-comment);
 }
+
+// The copy button: quiet text at the header row's end, placed by /_pd/code.css's grid.
 .shiki-container .copy-btn{
-    position: absolute;
-    // the pre's 1rem margin, then .625rem into the block
-    top: 1.625rem;
-    right: .75rem;
     padding: 0 .25em;
     line-height: 1;
     font: inherit;
