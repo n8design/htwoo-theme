@@ -98,3 +98,95 @@
 		grid-template-columns: 1fr 5fr;
 	}
 }
+
+
+// The credit (partials/header, after the navigation, not in it): the `<pd>` mark in the site's berry, then "Site built
+// with Pattern Dump", one link. The sidebar's last row on a wide screen, pushed to the bottom of the column; on a narrow
+// one, the last row of the opened menu.
+.site-credit {
+	// Its height, so the opened menu on a narrow screen can stop above it: the target plus the padding, in rem so it
+	// grows with the text.
+	--site-credit-block: 2.5rem;
+
+	margin-block-start: auto;
+	padding-block: .5rem;
+	padding-inline: clamp(1rem, 2vw, 1.5rem);
+
+	// The skin's smallest text size (the code labels').
+	font-size: .75rem;
+	line-height: 1.5;
+
+	border: .0625rem #fff solid;
+	border-top: 0;
+	border-bottom-right-radius: .25rem;
+	background-color: rgba(#f0f0f0, .8);
+
+	@media screen and (max-width: 1024px) {
+		display: none;
+	}
+}
+
+.site-credit-link {
+	display: inline-flex;
+	align-items: center;
+	gap: .5em;
+	// A target of at least 24px, and more with larger text.
+	min-block-size: 1.5rem;
+
+	color: var(--c-text);
+	text-decoration: none;
+
+	// In the narrow sidebar the text takes two lines: two even ones.
+	span {
+		text-wrap: balance;
+	}
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: .125rem solid var(--c-p2-00);
+		outline-offset: .125rem;
+	}
+}
+
+// The mark: the colour of the active menu item, its size from the text.
+.site-credit-mark {
+	flex: none;
+	inline-size: 1.5em;
+	block-size: 1.5em;
+
+	color: var(--c-p2-00);
+}
+
+// A narrow screen: the open menu stops above the credit, and the credit is the panel's last row. The header is the
+// positioned box (its backdrop-filter makes it the containing block even for a fixed child), kept at the viewport's top,
+// so the row sits at the viewport's bottom edge, under the menu.
+@media screen and (max-width: 1024px) {
+	.header-main:has(.menu-main[aria-expanded="true"]) {
+		.menu-main[aria-expanded="true"] {
+			max-height: calc(100vh - 4rem - 2.5rem);
+			max-height: calc(100dvh - 4rem - 2.5rem);
+		}
+
+		.site-credit {
+			display: block;
+			position: absolute;
+			z-index: 1;
+			top: calc(100vh - var(--site-credit-block));
+			top: calc(100dvh - var(--site-credit-block));
+			inset-inline: 0;
+
+			box-sizing: border-box;
+			block-size: var(--site-credit-block);
+			padding-inline: 2rem;
+
+			border: 0;
+			border-top: .0625rem solid currentColor;
+			border-radius: 0;
+			background-color: rgba(240, 240, 240, 1);
+		}
+	}
+}
+
